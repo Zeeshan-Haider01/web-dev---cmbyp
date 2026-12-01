@@ -1,0 +1,78 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+.container{
+    max-width: 1920px;
+    width: 90%;
+    margin: 0 auto;
+}
+
+.main-menu .menu-wrapper{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+}
+.main-menu .logo img{
+    width: 200px;
+}
+.main-menu nav ul{
+    display: flex;
+    gap: 20px;
+}
+
+.main-menu .menu-wrapper nav ul li{
+    list-style-type: none;
+}
+.main-menu .menu-wrapper nav ul li a{
+    text-decoration: none;
+}
+
+.main-menu .menu-wrapper .menu-icons{
+    display: none;
+}
+.main-menu .menu-wrapper .menu-icons .icons{
+    width: 50px;
+}
+
+@media(max-width:980px){
+    .main-menu .menu-wrapper .menu-icons{
+        display: block;
+    }
+    .main-menu .menu-wrapper .menu-icons .close-menu{
+        display: none;
+    }
+    .main-menu .menu-wrapper {
+        position: relative;
+    }
+     .main-menu .menu-wrapper nav{
+        display: none;
+        position: absolute;
+        background-color: rgb(231 240 240);
+        width: 100%;
+        top: 66px;
+        padding: 27px;
+    }
+    .main-menu .menu-wrapper nav ul{
+        flex-direction: column;
+    }
+    .main-menu .menu-wrapper.active nav{
+        display: block;
+    }
+    .main-menu .menu-wrapper .fa-cart-shopping{
+        color: red;
+    }
+
+
+    /* .main-menu .menu-wrapper.active .menu-icons .close-menu{
+        display: block;
+    } */
+    /* .main-menu .menu-wrapper.active .menu-icons .open-menu{
+        display: none;
+    } */
+   
+
+}
