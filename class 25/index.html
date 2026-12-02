@@ -32,7 +32,7 @@
 
 
 
-
+<!-- 
     <input type="text" id="task" placeholder="Enter task">
     <button onclick="addTask()">Add Task</button>
     <ul id="taskList"> </ul>
@@ -49,7 +49,141 @@
         }
     </script> 
 
-    <script src="app.js"></script>
+    <script src="app.js"></script> -->
+
+    <h2>My To-Do List</h2>
+
+    <input type="text" id="task" placeholder="Enter task">
+    <button onclick="addTask()">Add Task</button>
+    <ul id="taskList">
+    </ul>
+
+    <script>
+        let tasks = [];
+        
+        // add items
+        function addTask() {
+            let task = document.getElementById("task").value;
+            if (task === "") {
+                alert("Enter a task");
+            }else {
+                tasks.push(task);
+                showTasks();
+                document.getElementById("task").value = "";
+            }
+        }
+
+        // show items
+        function showTasks() {
+            document.getElementById("taskList").innerHTML = "";
+            tasks.map(function(task, index) {
+                let li = `<li> ${task} <button onclick='deleteTask(${index})'>Delete</button></li>`
+                document.getElementById("taskList").innerHTML += li;
+            });
+
+        }
+
+        // delete item
+        function deleteTask(index) {
+            tasks.splice(index, 1);
+            showTasks();
+        }
+
+    </script>
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Management</title>
+</head>
+<body>
+
+    <h2>Employee Management System</h2>
+
+    <input type="text" id="name" placeholder="Employee Name">
+    <input type="text" id="position" placeholder="Job Position">
+    <input type="number" id="salary" placeholder="Salary">
+
+    <button onclick="addEmployee()">Add Employee</button>
+
+    <h3>Employee List</h3>
+
+    <ul id="employeeList"></ul>
+
+    <script>
+
+        let employees = [];
+
+        // Add Employee
+        function addEmployee() {
+
+            let name = document.getElementById("name").value;
+            let position = document.getElementById("position").value;
+            let salary = document.getElementById("salary").value;
+
+            if (name === "" || position === "" || salary === "") {
+                alert("Please enter all details");
+            } else {
+
+                let employee = {
+                    name: name,
+                    position: position,
+                    salary: salary
+                };
+
+                employees.push(employee);
+
+                showEmployees();
+
+                document.getElementById("name").value = "";
+                document.getElementById("position").value = "";
+                document.getElementById("salary").value = "";
+            }
+        }
+
+        // Show Employees
+        function showEmployees() {
+
+            document.getElementById("employeeList").innerHTML = "";
+
+            employees.map(function(employee, index) {
+
+                let li = `
+                    <li>
+                        Name: ${employee.name} |
+                        Position: ${employee.position} |
+                        Salary: ${employee.salary}
+
+                        <button onclick="deleteEmployee(${index})">
+                            Delete
+                        </button>
+                    </li>
+                `;
+
+                document.getElementById("employeeList").innerHTML += li;
+
+            });
+
+        }
+
+        // Delete Employee
+        function deleteEmployee(index) {
+
+            employees.splice(index, 1);
+
+            showEmployees();
+
+        }
+
+    </script>
+
+</body>
+</html>
+
+
+
 
 </body>
 
