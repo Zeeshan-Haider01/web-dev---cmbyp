@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html>
+<body>
+
+    <h2>Local Storage Practice</h2>
+
+    <button onclick="saveData()">Save Data</button>
+    <button onclick="getData()">Show Data</button>
+    <button onclick="deleteData()">Delete Data</button>
+    <button onclick="clearData()">Clear All</button>
+
+    <h3 id="result"></h3>
+
+    <script>
+
+        // Object
+        let student = {
+            name: "Ali",
+            age: 20,
+            course: "Web Development"
+        };
+
+        // 1. Object to String
+        let data = JSON.stringify(student);
+
+        // 2. Save Data
+        function saveData() {
+            localStorage.setItem("student", data);
+            alert("Data Saved");
+        }
+
+        // 3. Get Data
+        function getData() {
+            let result = localStorage.getItem("student");
+
+            // 4. String to Object
+            let studentData = JSON.parse(result);
+
+            document.getElementById("result").innerHTML =
+                studentData.name + " - " +
+                studentData.age + " - " +
+                studentData.course;
+        }
+
+        // 5. Delete Specific Data
+        function deleteData() {
+            localStorage.removeItem("student");
+            alert("Data Deleted");
+        }
+
+        // 6. Clear All Data
+        function clearData() {
+            localStorage.clear();
+            alert("All Data Cleared");
+        }
+
+    </script>
+
+</body>
+</html>

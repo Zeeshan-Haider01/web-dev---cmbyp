@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" />
+    <link rel="stylesheet" href="style.css">
+
+<body>
+
+    <header class="main-menu">
+        <div class="container">
+            <div class="menu-wrapper" id="menu-wrapper">
+                <div class="logo">
+                    <img src="https://ashreitech.com/wp-content/uploads/2025/06/logo-1.svg" alt="logo">
+                </div>
+                <div class="menu-icons">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <i class="fa-solid fa-bars"></i>
+                    <i class="fa-solid fa-xmark"></i>
+                    <i onclick="showmenu()" class="fa-solid fa-bars"></i>
+                    <!-- <img  class="icons open-menu" src="https://cdn-icons-png.flaticon.com/512/561/561184.png" alt="menu"> -->
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="">Home</a></li>
+                        <li><a href="">About</a></li>
+                        <li><a href="">Contact</a></li>
+                        <li><a href="">Services</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+
+
+
+    <!-- <input type="text" id="task" placeholder="Enter task">
+    <button onclick="addTask()">Add Task</button>
+    <ul id="taskList"> </ul>
+
+    <script>
+        function addTask() {
+            let task = document.getElementById("task").value;
+            let li = `
+                <li>
+                    ${task}
+                    <button onclick="this.parentElement.remove()">Delete</button>
+                </li>
+            `;
+            document.getElementById("taskList").innerHTML += li;
+        }
+    </script> 
+
+    <script src="app.js"></script> -->
+
+    <h2>My To-Do List</h2>
+
+    <input type="text" id="task" placeholder="Enter task">
+    <button onclick="addTask()">Add Task</button>
+    <ul id="taskList"></ul>
+
+    <script>
+        let tasks = [];
+         // add items
+        function addTask() {
+            let task = document.getElementById("task").value;
+            if (task === "") {
+                alert("Enter a task");
+            }else {
+                tasks.push(task);
+                showTasks();
+                document.getElementById("task").value = "";
+            }
+        }
+
+        // show items
+        function showTasks() {
+            document.getElementById("taskList").innerHTML = "";
+            tasks.map(function(task, index) {
+                let li = `<li> ${task} <button onclick='deleteTask(${index})'>Delete</button></li>`;
+                document.getElementById("taskList").innerHTML += li;
+            });
+        }
+
+        // delete item
+        function deleteTask(index) {
+            tasks.splice(index, 1);
+            showTasks();
+        }
+
+    </script>
+
+
+
+<!-- <!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Management</title>
+</head>
+<body>
+
+    <h2>Employee Management System</h2>
+
+    <input type="text" id="name" placeholder="Employee Name">
+    <input type="text" id="position" placeholder="Job Position">
+    <input type="number" id="salary" placeholder="Salary">
+
+    <button onclick="addEmployee()">Add Employee</button>
+
+    <h3>Employee List</h3>
+
+    <ul id="employeeList"></ul>
+
+    <script>
+
+        let employees = [];
+
+        // Add Employee
+        function addEmployee() {
+
+            let name = document.getElementById("name").value;
+            let position = document.getElementById("position").value;
+            let salary = document.getElementById("salary").value;
+
+            if (name === "" || position === "" || salary === "") {
+                alert("Please enter all details");
+            } else {
+
+                let employee = {
+                    name: name,
+                    position: position,
+                    salary: salary
+                };
+
+                employees.push(employee);
+
+                showEmployees();
+
+                document.getElementById("name").value = "";
+                document.getElementById("position").value = "";
+                document.getElementById("salary").value = "";
+            }
+        }
+
+        // Show Employees
+        function showEmployees() {
+
+            document.getElementById("employeeList").innerHTML = "";
+
+            employees.map(function(employee, index) {
+
+                let li = `
+                    <li>
+                        Name: ${employee.name} |
+                        Position: ${employee.position} |
+                        Salary: ${employee.salary}
+
+                        <button onclick="deleteEmployee(${index})">
+                            Delete
+                        </button>
+                    </li>
+                `;
+
+                document.getElementById("employeeList").innerHTML += li;
+
+            });
+
+        }
+
+        // Delete Employee
+        function deleteEmployee(index) {
+
+            employees.splice(index, 1);
+
+            showEmployees();
+
+        }
+
+    </script>
+
+</body>
+</html> -->
+
+
+
+
+</body>
+
+</html>

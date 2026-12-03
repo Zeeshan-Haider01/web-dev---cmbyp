@@ -1,0 +1,44 @@
+
+
+<!DOCTYPE html>
+<html>
+<body>
+
+    <h2>Local Storage Practice</h2>
+
+    <button onclick="saveData()">Save Data</button>
+    <button onclick="getData()">Show Data</button>
+    <button onclick="deleteData()">Delete Data</button>
+    <button onclick="clearData()">Clear All</button>
+    <h3 id="result"></h3>
+
+    <script>
+
+        // 1. Save Data
+        function saveData() {
+            localStorage.setItem("name", "Ali");
+            alert("Data Saved");
+        }
+
+        // 2. Get Data
+        function getData() {
+            let name = localStorage.getItem("name");
+            document.getElementById("result").innerHTML = name;
+        }
+
+        // 3. Delete Specific Data
+        function deleteData() {
+            localStorage.removeItem("name");
+            alert("Data Deleted");
+        }
+
+        // 4. Clear All Data
+        function clearData() {
+            localStorage.clear();
+            alert("All Data Cleared");
+        }
+
+    </script>
+
+</body>
+</html>
