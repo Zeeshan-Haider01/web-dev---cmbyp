@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html>
 <head>
     <title>Student Management</title>
@@ -106,4 +106,205 @@
 
 </body>
 </html> 
+ -->
 
+
+
+<!-- <!DOCTYPE html>
+<html>
+<head>
+    <title>Library Management</title>
+</head>
+<body>
+
+    <h2>Library Management System</h2>
+
+    <input type="text" id="bookName" placeholder="Book Name">
+    <input type="text" id="author" placeholder="Author Name">
+    <input type="text" id="category" placeholder="Category">
+
+    <button onclick="addBook()">Add Book</button>
+
+    <h3>Book List</h3>
+
+    <ul id="bookList"></ul>
+
+    <script>
+        let books = [];
+        // Add Book
+        function addBook() {
+            let bookName = document.getElementById("bookName").value;
+            let author = document.getElementById("author").value;
+            let category = document.getElementById("category").value;
+
+            if (bookName === "" || author === "" || category === "") {
+                alert("Please enter all details");
+            }
+            else {
+                let book = {
+                    name: bookName,
+                    author: author,
+                    category: category,
+                    status: "Available"
+                };
+                books.push(book);
+                showBooks();
+                document.getElementById("bookName").value = "";
+                document.getElementById("author").value = "";
+                document.getElementById("category").value = "";
+            }
+        }
+
+        // Show Books
+        function showBooks() {
+            document.getElementById("bookList").innerHTML = "";
+            books.map(function(book, index) {
+                let li = `
+                    <li>
+                        Book: ${book.name} |
+                        Author: ${book.author} |
+                        Category: ${book.category} |
+                        Status: ${book.status}
+
+                        <button onclick="editBook(${index})">Edit</button>
+                        <button onclick="deleteBook(${index})">Delete</button>
+                        <button onclick="issueBook(${index})">Issue</button>
+                        <button onclick="returnBook(${index})">Return</button>
+                    </li>
+                `;
+
+                document.getElementById("bookList").innerHTML += li;
+            });
+        }
+
+        // Delete Book
+        function deleteBook(index) {
+            books.splice(index, 1);
+            showBooks();
+        }
+
+        // Edit Book
+        function editBook(index) {
+            document.getElementById("bookName").value = books[index].name;
+            document.getElementById("author").value = books[index].author;
+            document.getElementById("category").value = books[index].category;
+            books.splice(index, 1);
+            showBooks();
+        }
+
+        // Issue Book
+        function issueBook(index) {
+            if (books[index].status === "Available") {
+                books[index].status = "Issued";
+                showBooks();
+            }
+            else {
+                alert("Book is already issued");
+            }
+        }
+
+        // Return Book
+        function returnBook(index) {
+            books[index].status = "Available";
+            showBooks();
+        }
+
+    </script>
+
+</body>
+</html> -->
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shopping Cart</title>
+</head>
+<body>
+
+    <h2>Shopping Cart System</h2>
+
+    <h3>Products</h3>
+
+    <div id="productList"></div>
+
+    <h3>My Cart</h3>
+
+    <ul id="cartList"></ul>
+
+    <h3 id="total">Total: Rs. 0</h3>
+
+    <script>
+
+        let products = [
+            {
+                name: "Laptop",
+                price: 50000
+            },
+            {
+                name: "Mobile",
+                price: 30000
+            },
+            {
+                name: "Mouse",
+                price: 1000
+            },
+            {
+                name: "Keyboard",
+                price: 2000
+            }
+        ];
+
+        let cart = [];
+
+        // Show Products
+        function showProducts() {
+            document.getElementById("productList").innerHTML = "";
+            products.map(function(product, index) {
+                let item = `
+                    <p>
+                        ${product.name} - Rs. ${product.price}
+                        <button onclick="addToCart(${index})">Add to Cart</button>
+                    </p>
+                `;
+                document.getElementById("productList").innerHTML += item;
+            });
+        }
+
+        // Add To Cart
+        function addToCart(index) {
+            cart.push(products[index]);
+            showCart();
+        }
+
+        // Show Cart
+        function showCart() {
+            document.getElementById("cartList").innerHTML = "";
+            let total = 0;
+            cart.map(function(product, index) {
+                total = total + product.price;
+                let item = `
+                    <li>
+                        ${product.name} - Rs. ${product.price}
+                        <button onclick="deleteProduct(${index})">Delete</button>
+                    </li>
+                `;
+                document.getElementById("cartList").innerHTML += item;
+            });
+            document.getElementById("total").innerHTML = "Total: Rs. " + total;
+        }
+
+        // Delete Product
+        function deleteProduct(index) {
+            cart.splice(index, 1);
+            showCart();
+        }
+
+        // Initial Display
+        showProducts();
+
+    </script>
+
+</body>
+</html>

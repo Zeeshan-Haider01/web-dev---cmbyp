@@ -55,9 +55,9 @@
 
             let name = document.getElementById("name").value;
             let studentClass = document.getElementById("class").value;
-            let marks = Number(document.getElementById("marks").value);
+            let marks = document.getElementById("marks").value;
 
-            if (name === "" || studentClass === "" || document.getElementById("marks").value === "") {
+            if (name === "" || studentClass === "" || marks === "") {
                 alert("Please enter all details");
             }
             else if (marks < 0 || marks > 100) {
@@ -110,22 +110,17 @@
 
         // Delete Student
         function deleteStudent(index) {
-
             students.splice(index, 1);
-
             saveStudents();
             showStudents();
         }
 
         // Edit Student
         function editStudent(index) {
-
             document.getElementById("name").value = students[index].name;
             document.getElementById("class").value = students[index].class;
             document.getElementById("marks").value = students[index].marks;
-
             students.splice(index, 1);
-
             saveStudents();
             showStudents();
         }

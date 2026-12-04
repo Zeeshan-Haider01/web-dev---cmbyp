@@ -5,25 +5,21 @@
 
     <h2>Local Storage Practice</h2>
 
+    
     <button onclick="saveData()">Save Data</button>
     <button onclick="getData()">Show Data</button>
-    <button onclick="deleteData()">Delete Data</button>
-    <button onclick="clearData()">Clear All</button>
-
     <h3 id="result"></h3>
-
+    
     <script>
-
         // Object
         let student = {
             name: "Ali",
             age: 20,
-            course: "Web Development"
+            course: "Web Development",
         };
 
         // 1. Object to String
         let data = JSON.stringify(student);
-
         // 2. Save Data
         function saveData() {
             localStorage.setItem("student", data);
@@ -33,10 +29,8 @@
         // 3. Get Data
         function getData() {
             let result = localStorage.getItem("student");
-
             // 4. String to Object
             let studentData = JSON.parse(result);
-
             document.getElementById("result").innerHTML =
                 studentData.name + " - " +
                 studentData.age + " - " +
