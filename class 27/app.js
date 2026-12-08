@@ -63,56 +63,37 @@ let products = [
 ];
 
 // Cart Array
-let cart = [
-    {
-        name: "Backpack",
-        price: 2999,
-        image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500"
-    },
-    {
-        name: "Backpack",
-        price: 2999,
-        image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500"
-    },
-    {
-        name: "Backpack",
-        price: 2999,
-        image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500"
-    },
-    {
-        name: "Backpack",
-        price: 2999,
-        image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500"
-    },
-];
+let cart =  JSON.parse(localStorage.getItem("cart")) || [];
 
 // Show Products
 function showProducts() {
-    let productList = document.getElementById("productList");
-    if (productList) {
-        productList.innerHTML = "";
+    let productsParent = document.getElementById("productList");
+    console.log(productsParent)
+    if (productsParent) {
+        productsParent.innerHTML = "";
         products.map(function(product, index) {
             let item = `
                 <div class="product">
                     <img src="${product.image}">
                     <h3>${product.name}</h3>
                     <p>Rs. ${product.price}</p>
+
                     <button onclick="addToCart(${index})">
                         Add to Cart
                     </button>
                 </div>
             `;
-            productList.innerHTML += item;
+            productsParent.innerHTML += item;
         });
-
     }
 }
+showProducts();
+
 
 
 // Add To Cart
 function addToCart(index) {
     cart.push(products[index]);
-    
     localStorage.setItem("cart", JSON.stringify(cart));
     updateCartCount();
     alert("Product added to cart!");
@@ -212,7 +193,7 @@ function placeOrder() {
 
 
 // Initial Functions
-showProducts();
+// showProducts();
 
 showCart();
 
