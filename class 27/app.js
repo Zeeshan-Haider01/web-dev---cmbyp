@@ -16,41 +16,6 @@ let products = [
         image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"
     },
     {
-        name: "Backpack",
-        price: 2999,
-        image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500"
-    },
-    {
-        name: "Smart Watch",
-        price: 6999,
-        image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"
-    },
-    {
-        name: "Shoes",
-        price: 5499,
-        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"
-    },
-    {
-        name: "Backpack",
-        price: 2999,
-        image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500"
-    },
-    {
-        name: "Smart Watch",
-        price: 6999,
-        image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"
-    },
-    {
-        name: "Shoes",
-        price: 5499,
-        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"
-    },
-    {
-        name: "Backpack",
-        price: 2999,
-        image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500"
-    },
-    {
         name: "Smart Watch",
         price: 6999,
         image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"
@@ -74,7 +39,7 @@ function showProducts() {
         products.map(function(product, index) {
             let item = `
                 <div class="product">
-                    <img src="${product.image}">
+                <img src="${product.image}">
                     <h3>${product.name}</h3>
                     <p>Rs. ${product.price}</p>
 
@@ -89,12 +54,11 @@ function showProducts() {
 }
 showProducts();
 
-
-
 // Add To Cart
 function addToCart(index) {
     cart.push(products[index]);
     localStorage.setItem("cart", JSON.stringify(cart));
+    showCart()
     updateCartCount();
     alert("Product added to cart!");
 }
@@ -104,7 +68,6 @@ function addToCart(index) {
 function updateCartCount() {
     document.getElementById("cartCount").innerHTML = cart.length;
 }
-
 
 // Show Cart
 function showCart() {
@@ -116,11 +79,8 @@ function showCart() {
             total = total + product.price;
             let item = `
                 <div class="cart-item">
-                    <div>
                         <h3>${product.name}</h3>
                         <p>Rs. ${product.price}</p>
-                    </div>
-
                     <button class="delete-btn"
                         onclick="deleteProduct(${index})">
                         Remove
