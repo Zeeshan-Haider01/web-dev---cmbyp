@@ -1,31 +1,42 @@
 // Products Array
-let products = [
-    {
-        name: "Headphones",
-        price: 4999,
-        image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"
-    },
-    {
-        name: "Smart Watch",
-        price: 6999,
-        image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"
-    },
-    {
-        name: "Shoes",
-        price: 5499,
-        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"
-    },
-    {
-        name: "Smart Watch",
-        price: 6999,
-        image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"
-    },
-    {
-        name: "Shoes",
-        price: 5499,
-        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"
-    }
-];
+// let products = [
+//     {
+//         name: "Headphones",
+//         price: 4999,
+//         image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"
+//     },
+//     {
+//         name: "Smart Watch",
+//         price: 6999,
+//         image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"
+//     },
+//     {
+//         name: "Shoes",
+//         price: 5499,
+//         image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"
+//     },
+//     {
+//         name: "Smart Watch",
+//         price: 6999,
+//         image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"
+//     },
+//     {
+//         name: "Shoes",
+//         price: 5499,
+//         image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"
+//     }
+// ];
+
+let productss = [] 
+ 
+async function fetchData() {
+    let response = await fetch('https://fakestoreapi.noksha.dev/api/products');
+    let data = await response.json();
+    productss = data.data;
+    showProducts()
+}
+fetchData();
+
 
 // Cart Array
 let cart =  JSON.parse(localStorage.getItem("cart")) || [];
@@ -33,15 +44,14 @@ let cart =  JSON.parse(localStorage.getItem("cart")) || [];
 // Show Products
 function showProducts() {
     let productsParent = document.getElementById("productList");
-    console.log(productsParent)
     if (productsParent) {
         productsParent.innerHTML = "";
-        products.map(function(product, index) {
+        productss.map(function(product, index) {
             let item = `
                 <div class="product">
                 <img src="${product.image}">
-                    <h3>${product.name}</h3>
-                    <p>Rs. ${product.price}</p>
+                    <h3>${product.title}</h3>
+                    <p>Rs. ${product.body}</p>
 
                     <button onclick="addToCart(${index})">
                         Add to Cart
@@ -56,7 +66,7 @@ showProducts();
 
 // Add To Cart
 function addToCart(index) {
-    cart.push(products[index]);
+    cart.push(productss[index]);
     localStorage.setItem("cart", JSON.stringify(cart));
     showCart()
     updateCartCount();
@@ -79,7 +89,7 @@ function showCart() {
             total = total + product.price;
             let item = `
                 <div class="cart-item">
-                        <h3>${product.name}</h3>
+                        <h3>${product.title}</h3>
                         <p>Rs. ${product.price}</p>
                     <button class="delete-btn"
                         onclick="deleteProduct(${index})">
@@ -96,9 +106,7 @@ function showCart() {
             cartList.innerHTML = "<p>Your cart is empty!</p>";
         }
     }
-
 }
-
 
 // Delete Product
 function deleteProduct(index) {
@@ -107,7 +115,6 @@ function deleteProduct(index) {
     updateCartCount();
     showCart();
 }
-
 
 // Show Order Summary
 function showCheckout() {
@@ -119,7 +126,7 @@ function showCheckout() {
             total = total + product.price;
             let item = `
                 <p>
-                    ${product.name} - Rs. ${product.price}
+                    ${product.title} - Rs. ${product.price}
                 </p>
             `;
             orderList.innerHTML += item;
