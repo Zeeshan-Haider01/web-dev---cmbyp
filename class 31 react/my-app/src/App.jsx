@@ -3,6 +3,7 @@ import Home from './Home'
 import Contact from './Contact'
 import About from './About'
 import NotFound from './NotFound'
+import Shop from "./Shop"
 
 function App(){
   if(window.location.pathname === '/'){
@@ -11,7 +12,10 @@ function App(){
     return <About />
   }else if(window.location.pathname === '/contact'){
     return <Contact />
-  }else{
+  }else if(window.location.pathname === '/shop'){
+    return <Shop />
+  }
+  else{
     return <NotFound />
   }
 }
